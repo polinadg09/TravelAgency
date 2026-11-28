@@ -12,7 +12,7 @@ using TravelAgency.Infrastructure.Data;
 namespace TravelAgency.Infrastructure.Migrations
 {
     [DbContext(typeof(TravelAgencyDbContext))]
-    [Migration("20261107101131_InitialCreate")]
+    [Migration("20261107111843_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -46,7 +46,7 @@ namespace TravelAgency.Infrastructure.Migrations
 
                     b.HasIndex("TourId");
 
-                    b.ToTable("bookings");
+                    b.ToTable("bookings", (string)null);
                 });
 
             modelBuilder.Entity("TravelAgency.Domain.Entities.LocationEntity", b =>
@@ -72,7 +72,7 @@ namespace TravelAgency.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("locations");
+                    b.ToTable("locations", (string)null);
                 });
 
             modelBuilder.Entity("TravelAgency.Domain.Entities.TourEntity", b =>
@@ -104,13 +104,12 @@ namespace TravelAgency.Infrastructure.Migrations
 
                     b.HasIndex("LocationId");
 
-                    b.ToTable("tours");
+                    b.ToTable("tours", (string)null);
                 });
 
             modelBuilder.Entity("TravelAgency.Domain.Entities.TouristEntity", b =>
                 {
                     b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
                     b.Property<DateOnly>("Birthdate")
@@ -120,18 +119,12 @@ namespace TravelAgency.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<Guid>("UserId")
-                        .HasColumnType("uuid");
-
                     b.HasKey("Id");
 
                     b.HasIndex("PassportData")
                         .IsUnique();
 
-                    b.HasIndex("UserId")
-                        .IsUnique();
-
-                    b.ToTable("tourists");
+                    b.ToTable("tourists", (string)null);
                 });
 
             modelBuilder.Entity("TravelAgency.Domain.Entities.UserEntity", b =>
@@ -166,7 +159,7 @@ namespace TravelAgency.Infrastructure.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("users");
+                    b.ToTable("users", (string)null);
                 });
 
             modelBuilder.Entity("TravelAgency.Domain.Entities.BookingEntity", b =>
@@ -203,7 +196,7 @@ namespace TravelAgency.Infrastructure.Migrations
                 {
                     b.HasOne("TravelAgency.Domain.Entities.UserEntity", "User")
                         .WithOne("Tourist")
-                        .HasForeignKey("TravelAgency.Domain.Entities.TouristEntity", "UserId")
+                        .HasForeignKey("TravelAgency.Domain.Entities.TouristEntity", "Id")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

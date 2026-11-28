@@ -8,6 +8,7 @@ public class LocationEntityConfiguration : IEntityTypeConfiguration<LocationEnti
 {
     public void Configure(EntityTypeBuilder<LocationEntity> builder)
     {
+        builder.ToTable("locations");
         builder.HasKey(x => x.Id);
     }
 }

@@ -8,16 +8,17 @@ public class BookingEntityConfiguration : IEntityTypeConfiguration<BookingEntity
 {
     public void Configure(EntityTypeBuilder<BookingEntity> builder)
     {
-        builder.HasKey(x => new { x.TouristId, x.TourId });
-
-        // Tourist 1 : M Booking
+        builder.ToTable("bookings");
+        builder.Property<Guid>("TouristId");
+        builder.Property<Guid>("TourId");
+        builder.HasKey("TouristId", "TourId");
+        
         builder.HasOne(x => x.Tourist)
             .WithMany(x => x.Bookings)
-            .HasForeignKey(x => x.TouristId);
-
-        // Tour 1 : M Booking
+            .HasForeignKey("TouristId");
+        
         builder.HasOne(x => x.Tour)
             .WithMany(x => x.Bookings)
-            .HasForeignKey(x => x.TourId);
+            .HasForeignKey("TourId");
     }
 }

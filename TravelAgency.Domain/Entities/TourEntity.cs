@@ -3,7 +3,6 @@ using TravelAgency.Domain.Entities.Base;
 
 namespace TravelAgency.Domain.Entities;
 
-[Table("tours")]
 public class TourEntity : BaseEntity
 {
     public string Name { get; set; } = string.Empty;
@@ -11,11 +10,7 @@ public class TourEntity : BaseEntity
     public DateOnly StartDate { get; set; }
     public DateOnly EndDate { get; set; }
     public int AvailableSeats { get; set; }
-
-
-    public Guid LocationId { get; set; }
+    
     public LocationEntity Location { get; set; } = null!;
-
-
     public ICollection<BookingEntity> Bookings { get; set; } = new List<BookingEntity>();
 }

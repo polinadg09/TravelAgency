@@ -1,0 +1,46 @@
+@host = http://localhost:5151
+
+### Регистрация
+POST {{host}}/api/users/register
+Content-Type: application/json
+
+{
+  "email": "anna@example.com",
+  "password": "password123",
+  "name": "Анна",
+  "surname": "Иванова",
+  "patronymic": null,
+  "phoneNumber": "+79001234567"
+}
+
+### Вход (верный пароль)
+POST {{host}}/api/users/login
+Content-Type: application/json
+
+{
+  "email": "anna@example.com",
+  "password": "password123"
+}
+
+### Вход (неверный пароль, ожидаем 401)
+POST {{host}}/api/users/login
+Content-Type: application/json
+
+{
+  "email": "anna@example.com",
+  "password": "wrong-password"
+}
+
+### Повторная регистрация (ожидаем 409)
+POST {{host}}/api/users/register
+Content-Type: application/json
+
+{
+  "email": "anna@example.com",
+  "password": "password123",
+  "name": "Анна",
+  "surname": "Иванова"
+}
+
+### Список пользователей
+GET {{host}}/api/users

@@ -4,7 +4,6 @@ using TravelAgency.Domain.Enums;
 
 namespace TravelAgency.Domain.Entities;
 
-[Table("locations")]
 public class LocationEntity : BaseEntity
 {
     public string Name { get; set; } = string.Empty;

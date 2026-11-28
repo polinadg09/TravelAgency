@@ -72,15 +72,14 @@ namespace TravelAgency.Infrastructure.Migrations
                 {
                     Id = table.Column<Guid>(type: "uuid", nullable: false),
                     PassportData = table.Column<string>(type: "text", nullable: false),
-                    Birthdate = table.Column<DateOnly>(type: "date", nullable: false),
-                    UserId = table.Column<Guid>(type: "uuid", nullable: false)
+                    Birthdate = table.Column<DateOnly>(type: "date", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_tourists", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_tourists_users_UserId",
-                        column: x => x.UserId,
+                        name: "FK_tourists_users_Id",
+                        column: x => x.Id,
                         principalTable: "users",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
@@ -122,12 +121,6 @@ namespace TravelAgency.Infrastructure.Migrations
                 name: "IX_tourists_PassportData",
                 table: "tourists",
                 column: "PassportData",
-                unique: true);
-
-            migrationBuilder.CreateIndex(
-                name: "IX_tourists_UserId",
-                table: "tourists",
-                column: "UserId",
                 unique: true);
 
             migrationBuilder.CreateIndex(

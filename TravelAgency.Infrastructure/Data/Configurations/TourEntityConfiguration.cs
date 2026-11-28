@@ -8,9 +8,11 @@ public class TourEntityConfiguration : IEntityTypeConfiguration<TourEntity>
 {
     public void Configure(EntityTypeBuilder<TourEntity> builder)
     {
+        builder.ToTable("tours");
         builder.HasKey(x => x.Id);
         builder.HasOne(x => x.Location)
             .WithMany(x => x.Tours)
-            .HasForeignKey(x => x.LocationId);
+            .HasForeignKey("LocationId")
+            .IsRequired();
     }
 }

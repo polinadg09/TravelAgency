@@ -11,13 +11,16 @@ var services = builder.Services;
 var connectionString = builder.Configuration.GetConnectionString("TravelAgencyDbContext");
 
 services.AddDataBase(connectionString ?? "");
-
+services.AddRepositories();
+services.AddManagers();
+services.AddExceptionHandling();
 services.AddControllers();
 services.AddOpenApi();
 
 // ----------------------------
 
 var app = builder.Build();
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {

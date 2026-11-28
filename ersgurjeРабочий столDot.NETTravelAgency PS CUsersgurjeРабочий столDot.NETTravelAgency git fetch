@@ -1,0 +1,13 @@
+[1mdiff --git a/TravelAgency.Domain/Entities/Base/BaseEntity.cs b/TravelAgency.Domain/Entities/Base/BaseEntity.cs[m
+[1mindex f0cf687..9b201cc 100644[m
+[1m--- a/TravelAgency.Domain/Entities/Base/BaseEntity.cs[m
+[1m+++ b/TravelAgency.Domain/Entities/Base/BaseEntity.cs[m
+[36m@@ -8,7 +8,7 @@[m [mpublic class BaseEntity : IBaseEntity[m
+     [Key][m
+     public int Id { get; set; }[m
+ [m
+[31m-    /// <summary>Публичный идентификатор </summary>[m
+[32m+[m[41m  [m
+     public Guid ExternalId { get; set; } = Guid.NewGuid();[m
+ [m
+     public DateTime CreationTime { get; set; } = DateTime.UtcNow;[m
